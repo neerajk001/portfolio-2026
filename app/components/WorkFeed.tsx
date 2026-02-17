@@ -7,6 +7,7 @@ interface BentoCardProps {
   type?: 'project' | 'stat' | 'link';
   badgeLabel?: string;
   badgeTone?: 'orange' | 'teal' | 'yellow' | 'pink' | 'lime';
+  imageSrc?: string;
 }
 
 const badgeToneClass: Record<NonNullable<BentoCardProps['badgeTone']>, string> = {
@@ -17,8 +18,9 @@ const badgeToneClass: Record<NonNullable<BentoCardProps['badgeTone']>, string> =
   lime: 'bg-lime-300',
 };
 
-const BentoCard = ({ title, sub, desc, stack, span = 1, type = 'project', badgeLabel, badgeTone = 'orange' }: BentoCardProps) => {
+const BentoCard = ({ title, sub, desc, stack, span = 1, type = 'project', badgeLabel, badgeTone = 'orange', imageSrc }: BentoCardProps) => {
   const spanClass = span === 2 ? 'md:col-span-2' : 'md:col-span-1';
+  const imageSizeClass = span === 2 ? 'w-32 sm:w-40 h-24 sm:h-28 flex-shrink-0' : 'w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0';
   
   return (
     <a href="#" className={`
@@ -29,7 +31,7 @@ const BentoCard = ({ title, sub, desc, stack, span = 1, type = 'project', badgeL
       {type === 'project' && (
         <>
           <div className="flex justify-between items-start w-full gap-4">
-            <div>
+            <div className="min-w-0 flex-1">
               <div className="flex items-center gap-3 mb-3">
                 {badgeLabel && (
                   <div className={['ui-icon-tile', badgeToneClass[badgeTone]].join(' ')}>
@@ -40,7 +42,16 @@ const BentoCard = ({ title, sub, desc, stack, span = 1, type = 'project', badgeL
               </div>
               <span className="text-[1.4rem] font-bold leading-[1.1] block">{title}</span>
             </div>
-            <span className="font-serif italic text-lg">↗</span>
+            <div className="flex items-center gap-2 flex-shrink-0">
+              <div className={`${imageSizeClass} border-2 border-neutral-200 bg-neutral-100 flex items-center justify-center overflow-hidden rounded-sm`}>
+                {imageSrc ? (
+                  <img src={imageSrc} alt="" className="w-full h-full object-cover" />
+                ) : (
+                  <span className="font-mono text-[0.6rem] uppercase text-neutral-400">Img</span>
+                )}
+              </div>
+              <span className="font-serif italic text-lg">↗</span>
+            </div>
           </div>
           
           <div>
