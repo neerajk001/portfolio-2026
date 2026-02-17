@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Utilities */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  :root {
+    --ui-paper: #ffffff;
+    --ui-ink: #111111;
+  }
+
+  html, body {
+    @apply text-neutral-900 antialiased leading-relaxed bg-gray-50;
+  }
+}
+
+@layer components {
+  /* Cards */
+  .ui-card {
+    @apply border-2 border-black bg-white;
+    /* Always-visible offset shadow (right + bottom) */
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 1);
+  }
+
+  .ui-card-pad {
+    @apply p-4;
+  }
+
+  .ui-card-pad-lg {
+    @apply p-6;
+  }
+
+  .ui-card-hover {
+    @apply transition-all duration-200;
+  }
+
+  .ui-card-hover:hover {
+    transform: translate(-2px, -2px);
+    /* On hover, make the shadow bigger to emphasize lift */
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 1);
+  }
+
+  /* Buttons */
+  .ui-button {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-black bg-white text-black font-mono text-xs uppercase tracking-wide px-3 py-2 transition-colors;
+  }
+
+  .ui-button:hover {
+    @apply bg-black text-white;
+  }
+
+  .ui-button:focus-visible {
+    outline: 2px solid var(--ui-ink);
+    outline-offset: 2px;
+  }
+
+  .ui-button-sm {
+    @apply px-2 py-1 text-[0.7rem];
+  }
+
+  .ui-button-solid {
+    @apply bg-black text-white;
+  }
+
+  .ui-button-solid:hover {
+    @apply bg-white text-black;
+  }
+
+  /* Icon-only button (used for social icons) */
+  .ui-icon-button {
+    @apply inline-flex items-center justify-center border-2 border-black bg-white text-black transition-colors;
+    width: 48px;
+    height: 48px;
+  }
+
+  .ui-icon-button:hover {
+    @apply bg-black text-white;
+  }
+
+  /* Small icon tile (colored square with border) */
+  .ui-icon-tile {
+    @apply w-9 h-9 border-2 border-black flex items-center justify-center bg-amber-300;
+  }
+}
+
+/* Hide scrollbar but keep scrolling functionality */
+.hide-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;  /* Chrome, Safari and Opera */
+}
